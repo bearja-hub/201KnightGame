@@ -14,12 +14,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: jpackage --input dist --main-jar KnightGame.jar --name KnightGame --type app-image --dest out
-      - if: runner.os == 'macOS'
-        run: ditto -c -k --keepParent out/KnightGame.app KnightGame-mac.zip
       - if: runner.os == 'Windows'
-        run: Compress-Archive out/KnightGame KnightGame-windows.zip
-      - uses: actions/upload-artifact@v4
-        with:
-          name: KnightGame-${{ runner.os }}
-          path: KnightGame-*.zip
+        run: |
+          jpackage --input dist --main-jar KnightGame.jar --name KnightGame --type app-image --dest out --win-console --add-modules java.base --jlink-options "--strip-debug --no-man-pages --no-header-files --compress=zip-9"
+          Compress-Archive out/KnightGame KnightGame-windows.zip
+      - if: runner.os == 'macOS'
+        run: |
+          jpackage --input dist --main-jar KnightGame.jar --name KnightGame --type app-image --dest out --add-modules java.base --jlink-options "--strip-debug --no-man-pages
