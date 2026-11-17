@@ -8,14 +8,16 @@ public class StartingRoom extends Room {
 	private boolean stoneOpened;
 
 	public StartingRoom() {
+		this(null);
+	}
+
+	// The exit door leads to nextRoom and opens with the key hidden behind the stone
+	public StartingRoom(Room nextRoom) {
 		super("Medium", "Starting Room");
 		this.foundMarkings = false;
 		this.stoneOpened = false;
 
-		// The exit door opens with the key hidden behind the stone.
-		// Nothing is built past it yet, so its destination is null.
-		// Replace null with the next room when that room exists.
-		doors.add(new Door(null, true, KEY_NAME, null, null));
+		doors.add(new Door(nextRoom, true, KEY_NAME, null, null));
 	}
 
 	// The part of the description shown when the game starts
@@ -27,7 +29,7 @@ public class StartingRoom extends Room {
 	@Override
 	public void explore() {
 		displayArrival();
-		System.out.println("You see a wooden table with an old book on it, and one heavy door.");
+		System.out.println("The walls are rough stone. A wooden table stands in the corner, and one heavy door leads out.");
 
 		if (stoneOpened) {
 			System.out.println("A loose stone sits open in the wall.");
@@ -37,6 +39,42 @@ public class StartingRoom extends Room {
 		}
 
 		markExplored();
+	}
+
+	@Override
+	public String examine(String thing) {
+		String name = thing.trim().toLowerCase();
+
+		switch (name) {
+			case "table", "wooden table":
+				return "A sturdy wooden table. An old book lies open on it.";
+			case "book", "old book":
+				return "The pages are brittle, but a few lines are still clear enough to read.";
+			case "door", "heavy door":
+				return doors.get(0).isLocked()
+						? "A heavy oak door bound with iron. There is a small, rusted keyhole under the handle."
+						: "The heavy door is unlocked.";
+			case "torches", "torch":
+				return "Flickering torches in iron brackets. They give just enough light to see by.";
+			case "wall", "walls":
+				return foundMarkings
+						? "Strange markings are carved into the wall around a loose stone."
+						: "Cold, rough stone. Nothing stands out at a glance.";
+			case "markings":
+				return foundMarkings ? "Words are carved into the stone. You could read them." : null;
+			case "stone", "loose stone":
+				if (!foundMarkings) {
+					return null;
+				}
+				if (!stoneOpened) {
+					return "The stone shifts when you push it, but will not come out.";
+				}
+				return specialItems.contains(KEY_NAME)
+						? "The stone sits open. A " + KEY_NAME + " rests in the hollow behind it."
+						: "The hollow behind the stone is empty.";
+			default:
+				return null;
+		}
 	}
 
 	public void searchForSecrets() {
@@ -60,7 +98,8 @@ public class StartingRoom extends Room {
 
 		if (name.equals("old book") || name.equals("book")) {
 			return "One line is still clear on the brittle pages:\n"
-					+ "\"Search these walls, knight. What they ask, every knight already knows.\"";
+					+ "\"These walls keep their secrets from those who only glance at them.\"\n"
+					+ "Inside the cover, a faded seal shows a crowned king above a single word: VALOR.";
 		}
 
 		if (foundMarkings && (name.equals("markings") || name.equals("wall"))) {

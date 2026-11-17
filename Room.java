@@ -79,4 +79,10 @@ public abstract class Room {
         return doors;
     }
     public abstract void explore();
+
+    // Describes one thing in the room up close, for "look <thing>".
+    // Gives null if there is nothing by that name. Rooms override this.
+    public String examine(String thing) {
+        return null;
+    }
 }
