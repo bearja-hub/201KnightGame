@@ -15,6 +15,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Build jar from source
+        shell: bash
+        run: |
+          mkdir -p classes dist
+          javac --release 17 -d classes *.java
+          jar --create --file dist/KnightGame.jar --main-class Game -C classes .
       - name: Package (Windows)
         if: runner.os == 'Windows'
         run: |
