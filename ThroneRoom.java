@@ -11,14 +11,6 @@ public class ThroneRoom extends Room {
 	private static final String PASSWORD = "valor";
 	private static final int DRAGON_MAX_HEALTH = 100;
 
-	// Damage the knight deals each round, by weapon from the Armory
-	private static final Map<String, Integer> WEAPON_DAMAGE = Map.of(
-			"dragon-slayer lance", 40,
-			"broadsword", 20,
-			"war mace", 15,
-			"longbow", 10);
-	private static final int UNARMED_DAMAGE = 5;
-
 	// Fire damage the knight takes each round, by armor from the Armory
 	private static final Map<String, Integer> FIRE_DAMAGE = Map.of(
 			"dragonscale shield & plate", 10,
@@ -53,7 +45,7 @@ public class ThroneRoom extends Room {
 				System.out.println("The " + TREASURE_NAME + " glitters in the open compartment behind the throne.");
 			}
 		}
-		System.out.println("Behind you, the crown door leads back to the Library.");
+		System.out.println("Behind you, the secret passage leads back to the Library.");
 
 		markExplored();
 	}
@@ -174,8 +166,8 @@ public class ThroneRoom extends Room {
 				return "Most of the glass has fallen out. Only a picture of a crowned king remains.";
 			case "carpet", "red carpet":
 				return "A long red carpet, scorched black in places.";
-			case "door", "crown door":
-				return "The tall crown door leads back to the Library.";
+			case "door", "passage", "secret passage":
+				return "The narrow secret passage leads back to the Library.";
 			default:
 				return null;
 		}
@@ -204,7 +196,7 @@ public class ThroneRoom extends Room {
 	}
 
 	private static int weaponDamage(String weapon) {
-		return weapon == null ? UNARMED_DAMAGE : WEAPON_DAMAGE.getOrDefault(weapon.toLowerCase(), UNARMED_DAMAGE);
+		return Monster.weaponDamage(weapon);
 	}
 
 	private static int fireDamage(String armor) {

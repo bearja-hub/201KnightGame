@@ -11,6 +11,8 @@ public abstract class Room {
     protected boolean isExplored;
     protected List<Door> doors;
     protected String roomName;
+    // The monster guarding this room, or null
+    protected Monster monster;
 
     // Constructor
     public Room(String roomSize, String roomName) {
@@ -78,6 +80,19 @@ public abstract class Room {
     public List<Door> getDoors() {
         return doors;
     }
+    public Monster getMonster() {
+        return monster;
+    }
+
+    public void setMonster(Monster monster) {
+        this.monster = monster;
+    }
+
+    // True while a monster here is still standing
+    public boolean hasLivingMonster() {
+        return monster != null && !monster.isDefeated();
+    }
+
     public abstract void explore();
 
     // Describes one thing in the room up close, for "look <thing>".

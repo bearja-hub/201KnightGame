@@ -6,6 +6,9 @@ public class Door {
 	private String requiredKey;
 	private String riddle;
 	private String correctAnswer;
+	// A trap door hurts the knight instead of leading anywhere
+	private boolean isTrap;
+	private boolean trapSprung;
 
 	public Door(Room destination, boolean isLocked,
 			String requiredKey, String riddle,
@@ -39,6 +42,27 @@ public class Door {
 
 	public boolean isLocked() {
 		return isLocked;
+	}
+
+	public void setTrap(boolean isTrap) {
+		this.isTrap = isTrap;
+	}
+
+	public boolean isTrap() {
+		return isTrap;
+	}
+
+	public boolean isTrapSprung() {
+		return trapSprung;
+	}
+
+	/** Springs the trap. Returns true only the first time. */
+	public boolean springTrap() {
+		if (!isTrap || trapSprung) {
+			return false;
+		}
+		trapSprung = true;
+		return true;
 	}
 
 	public void enter(character character) {
